@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🍽</span>
+      <span class="logo-text">MealFinder</span>
+    </div>
+    <nav class="nav-pills">
+      <button class="pill active" onclick="filterCategory('all')">All</button>
+      <button class="pill" onclick="filterCategory('Seafood')">🦐 Seafood</button>
+      <button class="pill" onclick="filterCategory('Chicken')">🍗 Chicken</button>
+      <button class="pill" onclick="filterCategory('Dessert')">🍰 Dessert</button>
+      <button class="pill" onclick="filterCategory('Pasta')">🍝 Pasta</button>
+      <button class="pill pill-about" onclick="openAbout()">👤 About</button>
+    </nav>
+  </header>
+
+  <!-- About Modal -->
+  <div class="modal-overlay" id="aboutOverlay" onclick="closeAbout()">
+    <div class="modal about-modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeAbout()">✕</button>
+      <div class="about-content">
+        <div class="about-top">
+          <div class="about-avatar">🧑‍💻</div>
+          <div class="about-badge-wrap">
+            <span class="about-course-badge">Tugas API 1</span>
+          </div>
+          <h2 class="about-name">Jazzkord</h2>
+          <p class="about-nim">NIM 102022400361</p>
+          <p class="about-prodi">SI4802 · Sistem Informasi</p>
+        </div>
+        <div class="about-divider"></div>
+        <div class="about-info-grid">
+          <div class="about-info-item">
+            <span class="about-info-icon">📌</span>
+            <div>
+              <div class="about-info-label">Tugas</div>
+              <div class="about-info-val">Tugas API 1</div>
+            </div>
+          </div>
+          <div class="about-info-item">
+            <span class="about-info-icon">🎓</span>
+            <div>
+              <div class="about-info-label">Kelas</div>
+              <div class="about-info-val">SI4802</div>
+            </div>
+          </div>
+          <div class="about-info-item">
+            <span class="about-info-icon">🔢</span>
+            <div>
+              <div class="about-info-label">NIM</div>
+              <div class="about-info-val">102022400361</div>
+            </div>
+          </div>
+          <div class="about-info-item">
+            <span class="about-info-icon">🌐</span>
+            <div>
+              <div class="about-info-label">API Digunakan</div>
+              <div class="about-info-val">TheMealDB API</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-divider"></div>
+        <div class="about-desc-section">
+          <h3 class="about-desc-title">Tentang Project</h3>
+          <p class="about-desc">
+            <strong>MealFinder</strong> adalah aplikasi web interaktif yang memanfaatkan
+            <strong>TheMealDB Public API</strong> untuk mencari, menjelajahi, dan menemukan
+            resep makanan dari seluruh dunia. Dibuat sebagai pemenuhan Tugas API 1 dengan
+            menerapkan konsep fetch API, manipulasi DOM, pagination, dan desain UI/UX modern.
+          </p>
+        </div>
+        <div class="about-features">
+          <div class="about-feat">🔍 Search &amp; Filter</div>
+          <div class="about-feat">📄 Pagination</div>
+          <div class="about-feat">🎲 Random Meal</div>
+          <div class="about-feat">❤️ Favorit</div>
+          <div class="about-feat">🔗 Multi-Endpoint API</div>
+          <div class="about-feat">📱 Responsive</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="hero-tag">Discover Something Delicious</p>
+    <h1 class="hero-title">Find Your<br><em>Perfect Meal</em></h1>
+    <p class="hero-sub">Temukan ribuan resep dari seluruh dunia, langkah demi langkah.</p>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search" placeholder="Cari makanan, misal: pasta, chicken..." autocomplete="off" oninput="onSearchInput()" onkeydown="if(event.key==='Enter') getMeals()">
+        <button class="btn-clear" id="btnClear" onclick="clearSearch()" style="display:none">✕</button>
+      </div>
+      <button class="btn-search" onclick="getMeals()">
+        <span>Search</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+
+    <div class="suggestions">
+      <span class="sug-label">Populer:</span>
+      <button class="sug-chip" onclick="quickSearch('sushi')">Sushi</button>
+      <button class="sug-chip" onclick="quickSearch('pizza')">Pizza</button>
+      <button class="sug-chip" onclick="quickSearch('salmon')">Salmon</button>
+      <button class="sug-chip" onclick="quickSearch('chocolate')">Chocolate</button>
+      <button class="sug-chip" onclick="quickSearch('beef')">Beef</button>
+    </div>
+  </section>
+
+  <!-- Random Meal Section -->
+  <section class="random-section" id="randomSection">
+    <div class="random-header">
+      <div>
+        <p class="random-label">✨ Dari API Lain</p>
+        <h2 class="random-title">Meal of the Day</h2>
+        <p class="random-sub">Resep acak spesial untukmu hari ini</p>
+      </div>
+      <button class="btn-random" onclick="loadRandom()">
+        <span id="randomSpinner" style="display:none">⏳</span>
+        🎲 Acak Lagi
+      </button>
+    </div>
+    <div class="random-card" id="randomCard">
+      <div class="random-skeleton" id="randomSkeleton"></div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar" id="statsBar" style="display:none">
+    <span id="statsText">Menampilkan hasil...</span>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn-sort" onclick="toggleSort()">
+        <span id="sortLabel">A–Z</span> ↕
+      </button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <main id="result" class="result-grid"></main>
+
+  <!-- Pagination -->
+  <div class="pagination" id="pagination" style="display:none">
+    <button class="page-btn" id="btnPrev" onclick="changePage(-1)">← Prev</button>
+    <div class="page-numbers" id="pageNumbers"></div>
+    <button class="page-btn" id="btnNext" onclick="changePage(1)">Next →</button>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon">🍽️</div>
+    <h3>Tidak ada hasil</h3>
+    <p>Coba kata kunci lain, seperti "chicken", "pasta", atau "soup".</p>
+  </div>
+
+  <!-- Loading Skeleton -->
+  <div class="skeleton-grid" id="skeletonGrid" style="display:none">
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" id="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
